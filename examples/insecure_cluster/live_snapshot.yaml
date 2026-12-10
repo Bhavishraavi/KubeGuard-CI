@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legacy-payments-api
+  namespace: payments
+spec:
+  replicas: 4
+  template:
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/org/payments-api:debug
+          securityContext:
+            privileged: false
+            runAsNonRoot: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unmanaged-debug-pod
+  namespace: payments
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: debug
+          image: alpine:latest

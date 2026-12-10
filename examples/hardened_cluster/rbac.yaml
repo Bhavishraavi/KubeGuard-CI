@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: payments-reader
+  namespace: payments
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: payments-config-reader
+  namespace: payments
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: payments-reader-binding
+  namespace: payments
+subjects:
+  - kind: ServiceAccount
+    name: payments-reader
+    namespace: payments
+roleRef:
+  kind: Role
+  name: payments-config-reader
+  apiGroup: rbac.authorization.k8s.io

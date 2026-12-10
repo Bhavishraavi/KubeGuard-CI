@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hardened-payments-api
+  namespace: payments
+spec:
+  replicas: 3
+  template:
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/org/payments-api:v1.4.2
+          securityContext:
+            privileged: false
+            runAsNonRoot: true

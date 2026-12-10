@@ -1,0 +1,10 @@
+release_gate:
+  max_critical_findings: 0
+  max_high_findings: 0
+  max_rbac_escalation_paths: 0
+  max_high_or_critical_drift: 0
+
+slo_thresholds:
+  max_error_rate: 0.01
+  max_p99_latency_ms: 450.0
+  min_error_budget_remaining: 0.25

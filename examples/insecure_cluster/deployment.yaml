@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legacy-payments-api
+  namespace: payments
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: legacy-payments-api
+  template:
+    metadata:
+      labels:
+        app: legacy-payments-api
+    spec:
+      serviceAccountName: payments-deployer
+      hostPID: true
+      volumes:
+        - name: docker-sock
+          hostPath:
+            path: /var/run/docker.sock
+      containers:
+        - name: api
+          image: ghcr.io/org/payments-api:latest
+          securityContext:
+            privileged: true
+            allowPrivilegeEscalation: true
+          env:
+            - name: STRIPE_API_KEY
+              value: "placeholder_secret_literal"
+          volumeMounts:
+            - name: docker-sock
+              mountPath: /var/run/docker.sock
